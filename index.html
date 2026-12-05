@@ -29,8 +29,14 @@
         font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
     }
 
+    /* === ФОН С СИЯНИЕМ === */
     body { 
         background-color: var(--bg-main);
+        background-image: 
+            radial-gradient(circle at 10% 20%, rgba(156, 66, 245, 0.15) 0%, transparent 40%),
+            radial-gradient(circle at 90% 60%, rgba(59, 130, 246, 0.1) 0%, transparent 50%),
+            radial-gradient(circle at 50% 90%, rgba(255, 59, 124, 0.05) 0%, transparent 40%);
+        background-attachment: fixed;
         color: var(--text-main); 
         line-height: 1.4; 
         overflow-x: hidden;
@@ -39,17 +45,20 @@
 
     .container { max-width: 1280px; margin: 0 auto; padding: 0 24px; }
 
-    /* === ХЕДЕР === */
+    /* === ИСПРАВЛЕННЫЙ ХЕДЕР === */
     .header { 
-        padding: 20px 0; 
+        position: sticky;
+        top: 0;
+        width: 100%; /* Растягиваем на всю ширину */
+        background: rgba(15, 15, 17, 0.85); /* Чуть плотнее, чтобы текст не сливался с фоном при скролле */
+        backdrop-filter: blur(20px);
+        z-index: 100;
+    }
+    .header-inner {
         display: flex; 
         justify-content: flex-start;
         align-items: center; 
-        position: sticky;
-        top: 0;
-        background: rgba(15, 15, 17, 0.8);
-        backdrop-filter: blur(20px);
-        z-index: 100;
+        padding: 20px 0; /* Отступы сверху и снизу */
         gap: 16px;
     }
     .logo { font-size: 28px; font-weight: 900; letter-spacing: -1px; display: flex; align-items: center; gap: 8px; }
@@ -84,6 +93,7 @@
         font-size: 18px;
         margin-bottom: 24px;
         color: #fff;
+        backdrop-filter: blur(10px);
     }
     .promo-offer strong { color: var(--accent-pink); }
     .promo-offer .gift-icon { margin-right: 8px; }
@@ -91,7 +101,7 @@
     /* === ПРОМОКОД === */
     .promo-wrapper { margin-bottom: 40px; }
     .promo-container { 
-        background: rgba(255, 255, 255, 0.05); 
+        background: rgba(255, 255, 255, 0.03); 
         border: 1px dashed rgba(255, 255, 255, 0.2); 
         border-radius: var(--radius-md); 
         padding: 20px 24px; 
@@ -99,8 +109,9 @@
         flex-direction: column;
         cursor: pointer; 
         transition: 0.3s; 
+        backdrop-filter: blur(10px);
     }
-    .promo-container:hover { background: rgba(255, 255, 255, 0.1); border-color: var(--accent-pink); }
+    .promo-container:hover { background: rgba(255, 255, 255, 0.08); border-color: var(--accent-pink); }
     .promo-label { font-size: 13px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 4px; }
     .promo-code { font-size: 32px; font-weight: 800; font-family: monospace; letter-spacing: 2px; margin-bottom: 4px; }
     .promo-hint { font-size: 14px; color: var(--accent-pink); font-weight: 600; }
@@ -173,7 +184,8 @@
 
     /* === БЛОК С БАЛЛАМИ === */
     .bonus-section {
-        background: var(--bg-card);
+        background: rgba(28, 28, 30, 0.7);
+        backdrop-filter: blur(20px);
         border-radius: var(--radius-lg);
         padding: 40px;
         display: flex;
@@ -182,6 +194,7 @@
         gap: 40px;
         margin: 40px 0;
         overflow: hidden;
+        border: 1px solid rgba(255,255,255,0.05);
     }
     .bonus-text { flex: 1; }
     .bonus-text h2 { font-size: 40px; font-weight: 800; margin-bottom: 16px; }
@@ -215,7 +228,7 @@
         transform: translateX(-50%);
         width: calc(100% - 48px);
         max-width: 800px;
-        background: rgba(30, 30, 32, 0.9);
+        background: rgba(30, 30, 32, 0.8);
         backdrop-filter: blur(20px);
         padding: 12px;
         border-radius: 100px;
@@ -277,14 +290,14 @@
 </head>
 <body>
 
-<!-- Хедер -->
-<div class="container">
-    <header class="header">
+<!-- ИСПРАВЛЕННЫЙ ХЕДЕР (вынесен из container) -->
+<header class="header">
+    <div class="container header-inner">
         <div class="logo">Промо<span>Плюс</span></div>
         <div class="header-separator"></div>
         <div class="partner-text">Партнер Яндекс Плюс</div>
-    </header>
-</div>
+    </div>
+</header>
 
 <!-- Главный экран -->
 <div class="container hero">
@@ -308,7 +321,6 @@
 
 <!-- Постеры (Кино) -->
 <div class="container section">
-    <!-- ДОБАВЛЕНЫ ЗАГОЛОВОК И ПОДЗАГОЛОВОК -->
     <h2 class="section-title">Кино, сериалы и телеканалы</h2>
     <p class="section-subtitle">Смотрите Кинопоиск на любом устройстве даже без интернета</p>
     
