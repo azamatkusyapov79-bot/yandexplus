@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
@@ -50,12 +50,11 @@
         background: rgba(15, 15, 17, 0.8);
         backdrop-filter: blur(20px);
         z-index: 100;
-        gap: 16px; /* Отступ между логотипом, чертой и текстом */
+        gap: 16px;
     }
     .logo { font-size: 28px; font-weight: 900; letter-spacing: -1px; display: flex; align-items: center; gap: 8px; }
     .logo span { color: var(--accent-pink); }
 
-    /* НОВЫЕ СТИЛИ ДЛЯ ЧЕРТЫ И ТЕКСТА ПАРТНЕРА */
     .header-separator {
         width: 1px;
         height: 24px;
@@ -66,7 +65,7 @@
         color: var(--text-muted);
         font-weight: 500;
         letter-spacing: 0.5px;
-        white-space: nowrap; /* Чтобы текст не переносился на новую строку */
+        white-space: nowrap;
     }
 
     /* === ГЛАВНЫЙ ЭКРАН (HERO) === */
@@ -272,7 +271,6 @@
         .card { flex: 0 0 80%; }
         .support-btn { bottom: 90px; right: 16px; padding: 8px 16px; }
         
-        /* Прячем текст партнера на мобилках, чтобы не было тесно */
         .partner-text, .header-separator { display: none; }
     }
 </style>
@@ -283,7 +281,6 @@
 <div class="container">
     <header class="header">
         <div class="logo">Промо<span>Плюс</span></div>
-        <!-- НОВЫЕ ЭЛЕМЕНТЫ: ЧЕРТА И ТЕКСТ -->
         <div class="header-separator"></div>
         <div class="partner-text">Партнер Яндекс Плюс</div>
     </header>
@@ -311,6 +308,10 @@
 
 <!-- Постеры (Кино) -->
 <div class="container section">
+    <!-- ДОБАВЛЕНЫ ЗАГОЛОВОК И ПОДЗАГОЛОВОК -->
+    <h2 class="section-title">Кино, сериалы и телеканалы</h2>
+    <p class="section-subtitle">Смотрите Кинопоиск на любом устройстве даже без интернета</p>
+    
     <div class="scroll-row">
         <img src="film1.jpg" class="poster" alt="Фильм 1" onerror="this.src='https://picsum.photos/400/600?random=1'">
         <img src="film2.jpg" class="poster" alt="Фильм 2" onerror="this.src='https://picsum.photos/400/600?random=2'">
