@@ -289,6 +289,82 @@
         
         .partner-text, .header-separator { display: none; }
     }
+  /* === СТИЛИ ДЛЯ ЮРИДИЧЕСКОГО БЛОКА === */
+.legal-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px;
+    margin-top: 24px;
+}
+
+.legal-card {
+    background: rgba(28, 28, 30, 0.7);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: var(--radius-lg);
+    padding: 28px;
+    transition: transform 0.3s, border-color 0.3s;
+}
+
+.legal-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(156, 66, 245, 0.3);
+}
+
+.legal-card h3 {
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 20px;
+    color: var(--accent-pink);
+}
+
+.legal-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.legal-list li {
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--text-muted);
+    margin-bottom: 12px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.legal-list li:last-child {
+    margin-bottom: 0;
+    padding-bottom: 0;
+    border-bottom: none;
+}
+
+.legal-list strong {
+    color: var(--text-main);
+    font-weight: 600;
+}
+
+.legal-list a {
+    color: var(--accent-purple);
+    text-decoration: none;
+    transition: color 0.2s;
+}
+
+.legal-list a:hover {
+    color: var(--accent-pink);
+    text-decoration: underline;
+}
+
+/* Стили для футера (чтобы ссылки не были ярко-синими) */
+.footer a {
+    color: var(--text-muted);
+    text-decoration: none;
+    transition: color 0.2s;
+}
+
+.footer a:hover {
+    color: var(--accent-pink);
+}
 </style>
 </head>
 <body>
@@ -450,5 +526,67 @@
         });
     }
 </script>
+  <!-- ==================== ЮРИДИЧЕСКИЙ БЛОК И КОНТАКТЫ ==================== -->
+<div class="container section" id="legal-info">
+    <h2 class="section-title">Юридическая информация и контакты</h2>
+    <p class="section-subtitle">Информация о правообладателе и сервисе</p>
+    
+    <div class="legal-grid">
+        <!-- Карточка с реквизитами -->
+        <div class="legal-card">
+            <h3>Реквизиты сервиса</h3>
+            <ul class="legal-list">
+                <li><strong>Сервис:</strong> Яндекс Плюс</li>
+                <li><strong>Юридическое лицо:</strong> ООО «Яндекс Плюс»</li>
+                <li><strong>ИНН:</strong> 9705177420</li>
+                <li><strong>КПП:</strong> 770501001</li>
+                <li><strong>ОГРН:</strong> 1227700549042</li>
+                <li><strong>Юридический адрес:</strong> 115035, г. Москва, ул. Садовническая, д. 82, стр. 2, помещ. 4А04</li>
+                <li><strong>Генеральный директор:</strong> Гевак Андрей Николаевич</li>
+            </ul>
+        </div>
+
+        <!-- Карточка с контактами поддержки -->
+        <div class="legal-card">
+            <h3>Служба поддержки</h3>
+            <ul class="legal-list">
+                <li>
+                    <strong>Онлайн-чат:</strong> 
+                    <a href="https://plus.yandex.ru/" target="_blank" rel="noopener">plus.yandex.ru</a> 
+                    (ежедневно с 9:00 до 21:00 МСК)
+                </li>
+                <li>
+                    <strong>Email:</strong> 
+                    <a href="mailto:plus@support.yandex.ru">plus@support.yandex.ru</a>
+                </li>
+                <li>
+                    <strong>Горячая линия Яндекса:</strong> 
+                    <a href="tel:88002509639">8 800 250-96-39</a> 
+                    (бесплатно по РФ, круглосуточно)
+                </li>
+            </ul>
+        </div>
+
+        <!-- Карточка с правовой информацией -->
+        <div class="legal-card">
+            <h3>Правовая информация</h3>
+            <p style="color: var(--text-muted); font-size: 15px; line-height: 1.6; margin-bottom: 16px;">
+                Используя наш сайт и активируя промокод, вы соглашаетесь с условиями подписки и обработкой персональных данных в соответствии с политикой конфиденциальности Яндекса.
+            </p>
+            <ul class="legal-list">
+                <li>
+                    <a href="https://yandex.ru/legal/confidential/" target="_blank" rel="noopener">
+                        Политика конфиденциальности
+                    </a>
+                </li>
+                <li>
+                    <a href="https://yandex.ru/legal/yandex_plus_conditions/" target="_blank" rel="noopener">
+                        Условия подписки Яндекс Плюс
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</div>
 </body>
 </html>
